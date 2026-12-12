@@ -174,7 +174,8 @@ erpt_lp <- function(df, endog, exog = NULL, fixed_lags, horizons = 8,
     switching <- as.numeric(pr$dummy)
     if (!all(switching %in% c(0, 1))) stop("La variable de estado tiene que ser 0/1.")
     cat("Umbral:", threshold_var, ">", round(valor_umbral, 4), "(percentil", round(100 * p_umbral, 1), ")\n")
-    cat("Trimestres por régimen: debajo del umbral (dummy = 0) =", sum(switching == 0),
+    cat(paste0(toupper(substr(unidad, 1, 1)), substr(unidad, 2, nchar(unidad))),
+        "por régimen: debajo del umbral (dummy = 0) =", sum(switching == 0),
         "| encima del umbral (dummy = 1) =", sum(switching == 1), "\n")
   }
 
